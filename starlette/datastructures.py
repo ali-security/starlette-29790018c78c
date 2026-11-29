@@ -4,6 +4,7 @@ import typing
 from shlex import shlex
 from urllib.parse import SplitResult, parse_qsl, urlencode, urlsplit
 
+from starlette._utils import parse_host_header
 from starlette.concurrency import run_in_threadpool
 from starlette.types import Scope
 
@@ -41,7 +42,7 @@ class URL:
                     host_header = value.decode("latin-1")
                     break
 
-            if host_header is not None:
+            if host_header is not None and parse_host_header(host_header) is not None:
                 url = f"{scheme}://{host_header}{path}"
             elif server is None:
                 url = path
